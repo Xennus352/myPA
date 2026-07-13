@@ -1,0 +1,11 @@
+[project]
+name = "pa"
+version = "0.1.0"
+description = "Personal Assistant Telegram Bot — timetable, location, notes, status"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "requests",
+    "openpyxl",
+    "psycopg2-binary",
+]
