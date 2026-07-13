@@ -30,7 +30,8 @@ Built for a university student ("Captain") running 24/7 on a server with a Postg
 | `location` / `where` / `gps` | Sends current location pin + place name |
 | `notes` / `mynotes` / `list notes` | Lists all saved notes |
 | `hi` / `hello` / `good morning` etc. | Returns a friendly greeting |
-| *Any other message* | Returns current bot status (e.g. "Captain is in a meeting") |
+| *Any other message* | LLM-powered reply about schedule, notes, location, or general chat |
+| *Fallback* | Current bot status if LLM unavailable (e.g. "Captain is in a meeting") |
 
 ### Behavior Notes
 
@@ -143,7 +144,8 @@ pa/
 │   ├── location.py            # Location save + reverse geocode
 │   └── timetable.py           # Timetable, notes, status, CRUD, file upload
 ├── services/
-│   └── database.py            # PostgreSQL pool, schema, queries, cache
+│   ├── database.py            # PostgreSQL pool, schema, queries, cache
+│   └── llm.py                 # Groq LLM integration (smart replies)
 ├── timetable.xlsx             # Source timetable (replace via bot)
 ├── greetings_dataset.json     # ~460 greeting-response pairs (unused, for future use)
 ├── requirements.txt           # requests, openpyxl, psycopg2-binary, python-dotenv

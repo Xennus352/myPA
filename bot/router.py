@@ -2,6 +2,7 @@ from config import LOCATION_KEYWORDS, TIMETABLE_KEYWORDS, FREE_KEYWORDS, CRUD_KE
 from handlers.location import get_coords, get_place_name
 from handlers.timetable import get_timetable_text, get_free_slots_text, handle_crud, get_notes_text, get_status_text, set_status_text, get_greeting
 from services.database import is_status_free
+from services.llm import get_llm_response
 
 def auto_answer(message, is_owner=False):
     msg_lower = message.lower()
@@ -49,4 +50,7 @@ def auto_answer(message, is_owner=False):
         if kw in msg_lower:
             return ("text", get_notes_text())
 
+    llm_reply = get_llm_response(message)
+    if llm_reply:
+        return ("text", llm_reply)
     return ("text", get_status_text())

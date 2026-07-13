@@ -17,4 +17,6 @@ SET_STATUS_KEYWORDS = ["set status", "set my status", "status set"]
 
 OWNER_ID = int(os.getenv("OWNER_ID") or "5458464856")
 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY") or ""
+
 STATE_FILE = "current_location.json"
